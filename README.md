@@ -2,7 +2,7 @@
 
 ## The deterministic layout of Balasubramanian, Davydova and Lin, completed by two local rules and the details its drawings leave out, keeps its encoded qubit for a time exponential in L^(1/6) at every sufficiently low temperature; the proof reduces all local charts at all depths to a finite list
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24802810) (all versions); version 1.0.0: [10.5281/zenodo.24802811](https://doi.org/10.5281/zenodo.24802811).
 
 ## Abstract
 
@@ -60,6 +60,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Thermal stability of the explicit scale-eight quantum memory in three dimensions: the deterministic layout of Balasubramanian, Davydova and Lin, completed by two local rules and the details its drawings leave out, keeps its encoded qubit for a time exponential in L^(1/6) at every sufficiently low temperature; the proof reduces all local charts at all depths to a finite list*. Version 1.0.0. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Thermal stability of the explicit scale-eight quantum memory in three dimensions: the deterministic layout of Balasubramanian, Davydova and Lin, completed by two local rules and the details its drawings leave out, keeps its encoded qubit for a time exponential in L^(1/6) at every sufficiently low temperature; the proof reduces all local charts at all depths to a finite list*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24802811. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the build script and the programs under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)

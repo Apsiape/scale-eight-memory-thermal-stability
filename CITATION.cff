@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "Thermal stability of the explicit scale-eight quantum memory in three dimensions: the deterministic layout of Balasubramanian, Davydova and Lin, completed by two local rules and the details its drawings leave out, keeps its encoded qubit for a time exponential in L^(1/6) at every sufficiently low temperature; the proof reduces all local charts at all depths to a finite list"
 version: 1.0.0
+doi: "10.5281/zenodo.24802810"
 date-released: '2026-12-03'
 license: CC-BY-4.0
 authors:
