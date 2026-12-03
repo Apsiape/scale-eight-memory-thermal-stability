@@ -1,0 +1,49 @@
+\section{The scale-eight construction}\label{sec:construction}
+
+This section recalls the construction of \cite[Section~6.2]{bdl} in the form used below. Figure numbers $21$--$30$ refer to the figures of \cite{bdl}; their vector sources are part of the arXiv source of \cite{bdl}, version~1, and are read directly by the programs of Appendix~\ref{app:programs}.
+
+\subsection{Sheaf codes on polygon complexes}\label{sec:sheaf}
+
+A \emph{polygon complex} $X$ is a finite two-dimensional cell complex in which every face is a polygon with a cyclic sequence of distinct edges, and every edge has two distinct endpoints. Incidences are abstract: an edge may be incident to the same face at most once, but two distinct edges, or two distinct vertices, may be sent to the same point by the embedding. For an edge $e$ let $S_e$ be the set of faces containing $e$, and for a vertex $v$ let $S_v$ be the set of corners of faces at $v$. An \emph{edge code} is a subspace $L_e\subseteq\F^{S_e}$; the \emph{vertex stalk} $L_v\subseteq\F^{S_v}$ is the set of assignments whose restriction to $S_e$ lies in $L_e$ for every edge $e$ at $v$ \cite[Section~6.2.1]{bdl}. A \emph{coloured} complex has, on every edge with $|S_e|\ne2$, a colour: blue means $L_e=\Rep_{S_e}$, the repetition line $\{0\cdots0,1\cdots1\}$, and red means $L_e=\Ev_{S_e}$, the even-weight subspace; for $|S_e|=1$ these are $\F$ and $0$. An edge with $|S_e|=2$ has $L_e=\{00,11\}$ and is called \emph{ordinary}.
+
+The cochain complex
+\begin{gather*}
+C^0=\bigoplus_vL_v\xrightarrow{\ \delta^0\ }C^1=\bigoplus_eL_e\xrightarrow{\ \delta^1\ }C^2=\F^{X(2)},\\
+(\delta^0a)_e=a_u|_{S_e}+a_w|_{S_e},\qquad(\delta^1x)_f=\sum_{e\subset f}x_{e,f},
+\end{gather*}
+for $e=uw$, defines a CSS code. Fix a basis of each $L_e$ and of each $L_v$. The qubits are the basis vectors of the $L_e$; an $X$-type error is a cochain $x\in C^1$ and its \emph{face syndrome} is $\delta^1x$, one bit per face; an $X$-type stabilizer is $\delta^0a$. A $Z$-type error is $z\in\bigoplus_eL_e^*$; its \emph{vertex syndrome} $(\delta^0)^{\mathsf T}z$ has one bit for each basis vector of each $L_v$, and $Z$-type stabilizers are $(\delta^1)^{\mathsf T}b$. The face checks and the vertex checks are the \emph{parity checks}; the Hamiltonian $H=\sum_c(1-S_c)/2$ has one term per parity check $S_c$. The \emph{opposite sheaf} $\cF^\perp$ has edge codes $L_e^\perp$, which exchange $\Rep$ and $\Ev$, so it is the coloured complex with the two colours exchanged. By the construction of Section~\ref{sec:duality} the vertex sector of $\cF$ is handled through face syndromes of $\cF^\perp$; both decoders below are therefore decoders of face syndromes, one for each of the two face sheaves $\cF$ and $\cF^\perp$.
+
+An \emph{embedding} sends vertices to points of $\Z^3$, edges to lattice unit segments or to points, and faces to lattice unit squares; a triangle may be sent to a segment and a pentagon with one edge sent to a point onto a unit square \cite[Section~6.2.1]{bdl}.
+
+\subsection{Refinement and doubling}\label{sec:steps}
+
+The seed $X_0$ is a unit square in the plane $z=0$, its horizontal edges blue and its vertical edges red; its code encodes one qubit. For $r\ge1$ the $r$-th \emph{refinement} maps $X_{r-1}$ to $X'_{r-1}$ and the $r$-th \emph{doubling} maps $X'_{r-1}$ to $X_r$; the new edges of the $r$-th doubling are blue for odd $r$ and red for even $r$ \cite[Section~6.2.2]{bdl}.
+
+\emph{Refinement.} Dilate $X_{r-1}$ and its boxes by $8$, subdivide every face into unit squares by ordinary edges and every edge into unit edges carrying its code, and inside each scaled box replace the scaled content by the output of the gadget of the box type \cite[Section~6.2.3]{bdl}. There are four box types: (1) doubled T-junctions, gadget of Figure~21; (2) recursive T-junction germs, gadgets of Figures~22 and~23; (3) doubled glued crosses, Figure~24; (4) doubled free crosses, Figure~25. A box is the open $\pad$-neighbourhood, in the sup norm, of an integral segment or square called its \emph{core}; $\pad=2/(\ell-1)$ for $\ell=8$. The cores are listed in Table~\ref{tab:cores}.
+
+\emph{Doubling.} Let $\Xc_{r-1}$ be the copy of $X'_{r-1}$ translated by $(1,1,1)$. The \emph{ribs} are the intersections of $X'_{r-1}$ with the planes whose coordinate is $4$ or $5$ modulo $8$, and the corresponding intersections of $\Xc_{r-1}$ with the same physical planes; the planes are the \emph{weld planes} and these residues are \emph{active}. The \emph{cylinder} $Y_{r-1}$ consists of unit-width bands in the weld planes joining corresponding ribs, and $X_r=(X'_{r-1}\sqcup \Xc_{r-1}\sqcup Y_{r-1})/{\sim}$, the bands being glued to the ribs along \emph{attaching edges} \cite[Section~6.2.4]{bdl}. The gadgets of Figures~26 (T-junction), 27 (glued cross), 28 (free cross) and their sub-configurations, Figures~29 and~30, describe the cylinder near the three kinds of non-smooth rib points, and create boxes of types (1), (3), (4); a box of type (2) inside a refined complex survives the doubling as an \emph{inherited} box, in the front and, translated, in the copy. Attaching edges and the internal edges of a glued cross get the colour of the doubling; at a doubled T-junction the transverse spine, the path $O$--$P$--$Q$ of Figure~26, inherits the code of the old degree-three edge.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}
+\toprule
+Box type and gadget & Core, in local coordinates & Placement \\
+\midrule
+(1) doubled T, Fig.~26 $\to$ Fig.~21 & unit square $[0,1]\times\{0\}\times[0,1]$ & weld plane, two passive spans \\
+(3) doubled glued cross, Fig.~27 $\to$ Fig.~24 & unit segment $\{0\}\times\{0\}\times[0,1]$ & two weld planes, one passive span \\
+(4) doubled free cross, Fig.~28 $\to$ Fig.~25 & unit square $[0,1]\times\{0\}\times[0,1]$ & weld plane, two passive spans \\
+(2) recursive T, Fig.~21 $\to$ Figs.~22, 23 & segment $[0,2]\times\{0\}\times\{0\}$ & all coordinates passive \\
+\bottomrule
+\end{tabular}
+\caption{Box cores. Each box is the open $\pad$-neighbourhood of its core. In the output of Figure~21 the two child cores are $[0,2]\times\{-2\}\times\{0\}$ and $\{8\}\times\{2\}\times[6,8]$; in the outputs of Figures~22 and~23 the child core is $[0,2]\times\{-2\}\times\{0\}$ \cite[captions of Figs.~21--23]{bdl}.}\label{tab:cores}
+\end{table}
+
+The construction keeps the three layers in separate residue classes \cite[Section~6.2.5]{bdl}: after refinement $X'_r$ lies in planes with coordinate $-2$, $0$ or $2$ modulo $8$ (\emph{passive} planes), the copy in planes $-1$, $1$, $3$, and the cylinder in weld planes. BDLin partition $\R^3$ into the regions
+\[
+W_j=\bigcup_{\text{perm}}\big([-2.5,3.5]^{3-j}\times[3.5,5.5]^{j}\big)+8\Z^3,\qquad j=0,1,2,3,
+\]
+according to the number $j$ of active coordinates. A \emph{simple local structure} is a lattice unit square that is the image of one face; a lattice unit segment that is the image of one edge with at most three faces; or a lattice unit segment that is the image of two edges, each with at most two faces, whose faces form two locally flat sheets \cite[Section~6.2.2]{bdl}. Lemma~6.9 of \cite{bdl} asserts that if the boxes of $X_r$ are disjoint and the structure outside them is simple, then the next refinement and doubling are defined and $X_{r+1}$ has the same two properties; Claim~6.10 is the disjointness and Claim~6.11 the simplicity.
+
+\subsection{Strong and weak welds}\label{sec:welds}
+
+At an attaching edge two sheet faces and one band face meet. For the sheaf $\cF$ its code is $\Rep_3$ at a blue doubling and $\Ev_3$ at a red one; for $\cF^\perp$ the two are exchanged. A doubling is \emph{strong} for a sheaf if its attaching edges carry $\Rep_3$ there and \emph{weak} if they carry $\Ev_3$. For $\cF$ the odd doublings are strong and the even ones weak; for $\cF^\perp$ the reverse. Descending from level $2k$, the sheaf $\cF$ meets its doublings in the order weak, strong, weak, strong, \dots, and $\cF^\perp$ in the order strong, weak, strong, \dots, ending with a weak step at the bottom.

@@ -1,0 +1,52 @@
+{
+  "title": "Thermal stability of the explicit scale-eight quantum memory in three dimensions: the deterministic layout of Balasubramanian, Davydova and Lin, completed by two local rules and the details its drawings leave out, keeps its encoded qubit for a time exponential in L^(1/6) at every sufficiently low temperature; the proof reduces all local charts at all depths to a finite list",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "Douglas, Seth",
+      "orcid": "0009-0007-4708-3252"
+    },
+    {
+      "name": "Mghirbi, Nidhal",
+      "orcid": "0009-0005-6534-1118"
+    }
+  ],
+  "description": "Can a local stabilizer memory on a three-dimensional lattice, with an explicit deterministic layout, keep a qubit for a time that grows without bound at a fixed positive temperature? Balasubramanian, Davydova and Lin proved this for a randomly embedded hierarchical code, sketched a deterministic version that dilates the lattice by eight per step, and left its lifetime open; Hayden listed its thermal and perturbative stability among the open problems. We prove the thermal half. On the even levels of the completed layout, the thermally encoded seed qubit survives for a time exp(c L^(1/6)), where L is the linear size, at every sufficiently low fixed temperature and for every Gibbs-preserving Lindblad bath whose generator has norm polynomial in the number of qubits and whose jumps are sums of single-qubit Pauli operators multiplied by functions of the syndrome observables; for the Metropolis bath of all single-qubit X and Z moves the lifetime is exp(Theta(L^(1/6))) at every fixed trace-distance tolerance below one half. Completing the layout takes two local rules, besides a cap that the drawings of one gadget omit and the abstract incidences that the drawings leave open. Two pages of the published recursive gadget turn a corner on a common segment, contradicting a step of the embedding induction; we reroute one page inside its box. At the third doubling a complete flat disk of the translated copy passes through an inherited recursive box, which the printed rule would cut out; we keep it and subdivide it ordinarily. For the completed layout we prove the decoder hypotheses of the lifetime argument at every depth, by reducing every local chart at every depth to a finite list and verifying that list with a published program in exact arithmetic. The temperature threshold exists but is not computed, and perturbative stability remains open.",
+  "keywords": [
+    "quantum memory",
+    "self-correcting quantum memory",
+    "thermal stability",
+    "stabilizer codes",
+    "quantum error correction",
+    "sheaf codes",
+    "hierarchical codes",
+    "three-dimensional lattice",
+    "Lindblad dynamics",
+    "Peierls argument",
+    "computer-assisted proof"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Apsiape/scale-eight-memory-thermal-stability/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24457163",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24548120",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

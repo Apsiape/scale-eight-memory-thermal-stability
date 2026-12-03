@@ -1,0 +1,148 @@
+\section{Reduction of all charts to a finite list}\label{sec:reduction}
+
+This section proves Theorem~\ref{thm:B}(a). The statement is an induction over the levels in the spirit of \cite[Lemma~6.9]{bdl}, with two changes: the induction hypothesis records what each box contains, including the optional disk, and every case analysis ends in one of finitely many chart types whose properties are verified by the program of Appendix~\ref{app:programs}. Each finite fact used is marked with the name of the test that verifies it.
+
+\subsection{The list and the induction hypothesis}
+
+A \emph{germ} of a box is the set of cells of the complex whose closure meets the core, with their incidences, region names, roles of edges, codes, and the chart frame of the box. For a lattice cell and an integral core the sup-distance is an integer, so a cell meets the open $w$-neighbourhood of the core for some $0<w<1$ exactly when it meets the core; in particular the padding $\pad$ and the width $\tfrac14$ used by the program give the same germ.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.66\textwidth}@{}}
+\toprule
+Where & Possible local data \\
+\midrule
+ordinary cells & one subdivided face; one edge with one to three incident half-pages; two complete flat sheets in perpendicular planes crossing along a segment, with separate edges; an old vertex with its incidences copied \\
+boxes before refinement & type (1): input of Fig.~21 with a nonempty set of pages; type (2): input of Fig.~22 or~23 with a nonempty set of pages, and at most one complete transverse disk of the other copy through the midplane; type (3): input of Fig.~24; type (4): input of Fig.~25 \\
+$W_0$ at a doubling & the two copies, crossing only as two flat sheets; inherited boxes of type (2) with their germs and optional disks \\
+$W_1$ at a doubling & in a weld plane, at each point of the even grid, one of the $14$ nonempty proper subsets of the four half-rays (one edge) or two full lines (two edges); straight band strips between such points; fresh charts: Figs.~26, 28 and the page deletions 29, 30 \\
+$W_2$ at a doubling & a flat sheet with four ordinary sectors at the crossing of two weld planes; fresh chart Fig.~27 \\
+$W_3$ & empty \\
+\bottomrule
+\end{tabular}
+\caption{The finite list of local data. Axis permutations, the allowed reversals of the chart frame, the colours of the current and preceding doublings and the nonempty sets of pages are finite parameters of each entry.}\label{tab:list}
+\end{table}
+
+\begin{theorem}\label{thm:closure}
+For every $r\ge0$ the complex $X_r$ of the completed layout, with its boxes, satisfies:
+\begin{enumerate}[label=(I\arabic*)]
+\item every box core is an integral segment or square, and the boxes are pairwise disjoint;
+\item every lattice unit square and every lattice unit segment outside the boxes is a simple structure, and where two edges have the same image their faces form two complete flat sheets in perpendicular planes;
+\item every box contains the germ listed for its type in Table~\ref{tab:list}, in its recorded frame, and nothing else except, in a box of type~(2), at most one complete disk of the other copy of the preceding doubling through the midplane normal to the long axis.
+\end{enumerate}
+The refinement and the doubling of $X_r$ are defined, every local configuration they meet is in Table~\ref{tab:list}, and the face degrees, the numbers of flags in a unit cube and the polygon sizes are bounded independently of $r$.
+\end{theorem}
+
+The base case $X_0$, a unit square with no box, satisfies (I1)--(I3). The induction step occupies the rest of this section: Lemmas~\ref{lem:separated}--\ref{lem:decorated} treat the refinement and Lemmas~\ref{lem:extrusion}--\ref{lem:placement} the doubling. Throughout, $X_r$ satisfies (I1)--(I3).
+
+\subsection{Refinement}
+
+\begin{lemma}\label{lem:separated}
+After dilation by eight, two distinct scaled boxes are at sup-distance more than $3$, so no closed lattice unit cube meets two of them, and every cell outside the scaled boxes is a cell of the ordinary scaled subdivision with its original identifications.
+\end{lemma}
+
+\begin{proof}
+Two integral cores at sup-distance $d$ have disjoint $\pad$-neighbourhoods exactly when $d\ge\tfrac47$; as $d$ is an integer, $d\ge1$. After dilation the cores are at distance at least $8$, and each scaled box is the $\tfrac{16}{7}$-neighbourhood of its scaled core, so two scaled boxes are at distance at least $8-\tfrac{32}{7}=\tfrac{24}{7}>3$ (test \texttt{cores}). A closed unit cube has sup-diameter $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:relative}
+Let $C$ be the clipping cuboid of a box: $[-\tfrac94,\tfrac{41}4]\times[-\tfrac94,\tfrac94]\times[-\tfrac94,\tfrac{41}4]$ for Figure~21 and $[-\tfrac94,\tfrac{73}4]\times[-\tfrac94,\tfrac94]^2$ for Figures~22 and~23, in the frame of the output; $C$ lies inside the scaled box. Then the output of the gadget agrees with the scaled input outside $C$, region by region and seam by seam, and there is a homeomorphism from the scaled input to the output that is the identity outside $C$ and maps every region, every marked seam arc (spine, inherited seam, attaching ray) and every vertex where such arcs meet to the corresponding one. The same holds for every set of pages, and, for Figure~25, with $C$ the scaled box.
+\end{lemma}
+
+\begin{proof}
+For Figures~21--23 the program establishes, on the abstract complexes of Section~\ref{sec:intrinsic}: agreement outside $C$ (test T4); inside $C$, that every region of the dilated input and of the output meets $C$ in a disk, the fifteen regions of Figure~21 and the nine of Figures~22 and~23 each in one disk, and that for every region the cyclic sequence of boundary arcs, labelled by role and by the set of regions on the other side, and the trace of the region on $\partial C$ are the same for input and output (test T3); and that every region of every chart is a disk (test T2). Fix the identity outside $C$. For each marked seam arc inside $C$ choose a homeomorphism from its input copy to its output copy fixing the endpoints; since an arc is shared by the regions on its two or three sides, the choice is made once per arc. For each region the boundary circle of its disk in $C$ is then mapped homeomorphically onto the corresponding circle, compatibly with the arcs and with the identity on $\partial C$, because the two cyclic words agree. A homeomorphism of circles extends to the disks (by coning after a triangulation), and the extensions agree on shared arcs by construction. Deleting pages restricts this map to the regions that remain.
+
+For Figure~25 the straight band is unchanged and the other band is the extrusion of a simple path with the same two end segments as the straight path of the input (test \texttt{crosses}); its backing sheet is cut by the detoured attaching path into two disks with the same boundary arcs as before, and the detour crosses the backing sheets of the straight band only in transverse flat crossings. Mapping the straight path onto the detoured one by a homeomorphism fixing the ends, extending it over the band and over the two complementary disks of the backing sheet, and taking the identity elsewhere gives the map.
+\end{proof}
+
+Figure~24 changes the branching of the complex, and its cochain maps are constructed directly in Lemma~\ref{lem:split}.
+
+\begin{lemma}\label{lem:decorated}
+Let a box of type~(2) contain, besides its germ, the complete disk $\Delta$ of the other copy through its midplane; in the frame of Figures~22 and~23 the core is $[0,2]\times\{0\}\times\{0\}$ and $\Delta=\{1\}\times(-\pad,\pad)^2$. After the refinement with disk retention:
+\begin{enumerate}[label=(\alph*)]
+\item the scaled disk lies in the plane $x=8$, no face of the gadget output lies in that plane, and for each set of pages the output is a product across $x=8$, so the disk meets the native material only along open unit edges where two complete flat sheets cross, and at isolated points where a native edge pierces it, with distinct cells;
+\item the disk misses the new child core and box, and its tangential coordinates satisfy $|y|,|z|<\tfrac{16}7<2.5$;
+\item at every later doubling the child box of this output meets the other copy at most in its own complete midplane disk, and the scaled planes $x=8\cdot8^g$ of old disks, $g\ge0$, stay at distance at least $2$ from every later child core.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Dilation sends the plane $x=1$ to $x=8$. The program verifies, for both recursive outputs with the two repairs and for each of the seven sets of pages, that no output square lies in $x=8$, that the squares with $x$-range $[7,8]$ and $[8,9]$ coincide after translation, and that every unit edge of the scaled disk which carries native faces has exactly two native faces forming one flat sheet, so that the edge is a crossing of two flat sheets (test \texttt{decorated}). A native edge meeting $x=8$ is then parallel to the $x$-axis and pierces the disk at a lattice point; the disk is a different sheet and keeps its own vertex there. (b) The child core $[0,2]\times\{-2\}\times\{0\}$ and its box lie in $x<\tfrac{16}7$. The disk is the scaled $\Delta$, inside the scaled box. (c) Test \texttt{decorated\_successor}: for each of the eight signed copy shifts, the child box of each decorated output, with the scaled disk added, meets the translated layer only in a complete midplane disk or not at all, and never in the old disk; test \texttt{disks}~C: the planes $x=8,64,512$ miss the child box at distance at least $2$, and later generations are farther away since a child core lies within $2+\pad$ of the origin of its frame.
+\end{proof}
+
+\subsection{Residues and the product structure in the slabs}
+
+\begin{lemma}\label{lem:extrusion}
+After the refinement every face of $X'_r$ lies in a plane with coordinate $-2$, $0$ or $2$ modulo $8$, and every non-ordinary edge outside the residual boxes, as well as every edge that shares its image with another edge, has both fixed coordinates in $\{-2,0,2\}$ modulo $8$. Consequently, for every axis $a$, inside the slab $\Sigma_a=\{p:p_a\in(2.5,5.5)+8\Z\}$ the complex is, after ordinary subdivision edges are forgotten, the product of its section by any plane $p_a=c$, $c\in\Sigma_a$, with the interval; in particular the cells of $X'_r$ at the planes $p_a\equiv3,4,5$ correspond to each other.
+\end{lemma}
+
+\begin{proof}
+Outside the scaled boxes $X'_r$ is the ordinary scaled subdivision: every old face becomes a square with corners at multiples of $8$ subdivided by ordinary edges, and every non-ordinary edge is a scaled old edge with fixed coordinates multiples of $8$. Inside a scaled box the output has all rectangle corners, and all fixed coordinates of its exceptional edges outside the child boxes, in $\{-2,0,2\}$ modulo $8$, and so do the cap and the cuboid (test \texttt{parity}); a retained disk is a piece of a scaled old face at a multiple of $8$ (Lemma~\ref{lem:decorated}). Residual child boxes lie within $2+\pad$ of a multiple of $8$ in every coordinate. A face meeting $\Sigma_a$ is therefore parallel to the $a$-axis, and a maximal planar region of faces glued along ordinary edges has its $a$-extent bounded by coordinates outside $\Sigma_a$; a non-ordinary edge meeting $\Sigma_a$ is parallel to the $a$-axis with endpoints outside $\Sigma_a$. Hence no cell begins, ends or changes its incidences inside $\Sigma_a$.
+\end{proof}
+
+\subsection{The region with no active coordinate}
+
+\begin{lemma}\label{lem:W0}
+At the doubling of $X'_r$, in $W_0$:
+\begin{enumerate}[label=(\alph*)]
+\item no unit square is occupied by both copies, the cylinder has no cell, and a unit segment occupied by both copies, outside the boxes, is a crossing of two complete flat sheets in perpendicular planes;
+\item an inherited box of either copy contains its germ and, of the other copy, either nothing or exactly the four unit squares around the midpoint of its core in the plane through the midpoint normal to the long axis, which belong to one sheet and meet along four ordinary edges.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The front lies in planes $\{-2,0,2\}$ and the copy in planes $\{-1,1,3\}$ modulo $8$, and the cylinder in weld planes, which do not meet the interior of $W_0$. A unit segment carrying a face of each copy has one fixed coordinate equal to the even normal coordinate of the front face and one equal to the odd normal coordinate of the copy face. By Lemma~\ref{lem:extrusion} a non-ordinary edge or a coincident pair of either copy has both fixed coordinates of the parity of that copy, so the segment is an ordinary edge of each copy; the two sheets are flat there and perpendicular.
+
+(b) Take a front box of type~(2) with core $[a,a+2]\times\{b\}\times\{c\}$, long axis along $x$, $a,b,c$ even (Table~\ref{tab:cores}, Lemma~\ref{lem:placement}). A copy face lies in a plane with odd coordinate. The intervals $(b-\pad,b+\pad)$ and $(c-\pad,c+\pad)$ contain no odd integer, and $(a-\pad,a+2+\pad)$ contains exactly one, $a+1$. So copy material in the box lies in the plane $x=a+1$ and meets the window $(b-\pad,b+\pad)\times(c-\pad,c+\pad)$; the copy faces there are among the four unit squares with corner $(a+1,b,c)$. The four unit edges at that corner have fixed coordinates of mixed parity, so they are ordinary edges of the copy or absent; if one of the four squares is present, its two edges at the corner are ordinary, which forces the two neighbouring squares, and hence all four. No copy face in a plane $y=\mathrm{const}$ or $z=\mathrm{const}$ passes through $(a+1,b,c)$, since $b$ and $c$ are even, so the four squares form a flat disk of one sheet. A non-ordinary line of the copy fixes two odd coordinates and cannot meet the box, copy boxes are disjoint from front boxes (Lemma~\ref{lem:placement}), and the cylinder does not meet $W_0$. Front material in the box other than the germ is excluded by (I3) for the parent and Lemma~\ref{lem:decorated}(c). The case of a copy box is the same with the parities exchanged. The program finds the disk in exactly this form (tests \texttt{level3\_disk}, \texttt{disks}~B).
+\end{proof}
+
+\subsection{One active coordinate}
+
+\begin{lemma}\label{lem:W1}
+Let $\pi$ be a weld plane, say $z=z_0$ with $z_0\equiv4$ or $5$, and work in a component of $W_1$ where $x$ and $y$ are passive.
+\begin{enumerate}[label=(\alph*)]
+\item The section of the front by $\pi$ consists of segments of the lines $x\equiv-2,0,2$ and $y\equiv-2,0,2$; it can turn, end, branch or cross itself only at points $(p,q)$ of the even grid, and at such a point the incident edge profile is a nonempty proper subset of the four half-rays (one edge with at most three faces) or two full lines (two edges). The section of the copy is the same configuration translated by $(1,1)$.
+\item The padded box of the core square $[p,p+1]\times[q,q+1]$ in $\pi$ meets only the lines $x\in\{p,p+1\}$, $y\in\{q,q+1\}$, the front star at $(p,q)$ and the copy star at $(p+1,q+1)$, and these two stars have the same profile. The open unit squares $[p,p+1]\times[q+1,q+2]$ and $[p+1,p+2]\times[q,q+1]$ carry the band of the rays $+y$ and $+x$ when present, and $[p+1,p+2]\times[q+1,q+2]$ carries no band.
+\item Consequently the cylinder near $(p,q)$ is the chart of Figure~26 (three rays), its page deletions Figures~29 and~30 (one or two rays), Figure~28 (two full lines) or a straight band strip through a smooth point, in a frame given by an axis exchange in $\pi$, a simultaneous reversal of both axes with exchange of front and copy, and a reversal of $z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{lem:extrusion} the front near $\pi$ is a product along $z$; its faces are normal to $x$ or $y$ at passive coordinates, so the section consists of segments of the even lines, and points where the section is not a straight segment are sections of non-ordinary longitudinal edges, whose fixed coordinates are even. Such an edge lies outside every box (the boxes of $X'_r$ are in $W_0$) and is simple by (I2) for the scaled structure or by test \texttt{parity} inside the scaled boxes: one edge with at most three faces, whose faces occupy distinct half-rays since no square is doubly occupied, or two edges forming two complete flat sheets, that is two full lines. The copy is the front translated by $(1,1,1)$; its section by the physical plane $\pi$ is the translate by $(1,1)$ of the section of the front by $z=z_0-1$, which equals the section by $\pi$ since $z_0-1$ and $z_0$ lie in the same slab. (b) Test \texttt{corridors}: for every $p,q\in\{-2,0,2\}$ the padded window meets exactly the four lines. The two stars have the same profile by the last sentence of (a). A band joins a front ray to the parallel copy ray, at distance one; the band of the ray $+y$ from $(p,q)$ lies over $p\le x\le p+1$, $y\ge q+1$ outside the core square, and similarly for the other rays, so the square $[p+1,p+2]\times[q+1,q+2]$ lies in no band. (c) Test \texttt{fresh\_doubling} verifies on the drawn Figures~26, 28, 29 and~30 that front and copy stars agree and that outside the core square the band squares are exactly the corridor squares of the present rays. The stated frame changes act transitively on the positions of a missing ray, on single rays and on the two pairs of opposite rays; the four pairs of adjacent rays form two orbits, and Figure~26 contains a pair from each, so their charts are page deletions of Figure~26 with the bands given by (b). This covers all $14$ profiles of one edge; two full lines is Figure~28; two opposite rays of an ordinary edge give a straight strip. Between grid points the section is straight, so neighbouring charts agree along the common corridor square, which carries the band exactly when the common ray is present.
+\end{proof}
+
+\subsection{Two or three active coordinates}
+
+\begin{lemma}\label{lem:W2}
+In a component of $W_2$ with active coordinates $x,y$, every face of either copy is normal to $z$, each copy is a union of flat sheets with only ordinary edges, distinct parallel sheets of the front are at distance at least $2$ and the copy sheet is at distance $1$ from its front sheet, and at the crossing of two weld planes the cylinder is the four-arm extrusion of Figure~27 with one transverse unit edge. $W_3$ contains no cell.
+\end{lemma}
+
+\begin{proof}
+A face normal to $x$ or $y$ would lie at an active coordinate, which no face does (Lemma~\ref{lem:extrusion}); a non-ordinary edge fixes two passive coordinates and $W_2$ has only one. The front sheets lie at $z\in\{-2,0,2\}$ modulo $8$, pairwise at distance at least $2$, and the copy sheets at $z+1$. Each weld plane meets a sheet in a line, and at the crossing point of two weld planes the section of the sheet has four rays; test \texttt{glued\_cross} verifies that Figure~27 is the extrusion of these four rays between the two sheets, with all four bands on one transverse unit edge, and test \texttt{fresh\_inputs} that it is the input of Figure~24. Two crossings one unit apart share the intervening strip with the same labels. In $W_3$ no coordinate is passive, and every face has a passive normal coordinate.
+\end{proof}
+
+\subsection{Placement of the new boxes and the germs they receive}
+
+\begin{lemma}\label{lem:successors}
+The germ of each child box of the output of Figure~21, after the frame map $(u,v,w)\mapsto(u,v+2,w)$ for the lower child and $(u,v,w)\mapsto(8-w,2-v,8-u)$ for the upper child, with the bright and dark pages exchanged, the front and copy layers exchanged and the two sectors of each half-page exchanged for the upper child, is the germ of the input of Figure~22, respectively~23, for each of the seven nonempty sets of pages. The germ of the child box of the output of Figure~22, respectively~23, under $(u,v,w)\mapsto(u,v+2,w)$ is the germ of its own input, for each set of pages. The outputs of the fresh doubling gadgets of Figures~26, 27 and~28 are the inputs of Figures~21, 24 and~25.
+\end{lemma}
+
+\begin{proof}
+Tests \texttt{successors} (unit squares touching the cores) and T5 (the full incidence structure of the cells meeting the open $\tfrac14$-neighbourhood of the core, with region names and edge roles, compared by an explicit bijection; $4\times7$ comparisons), and test \texttt{fresh\_inputs}.
+\end{proof}
+
+\begin{lemma}\label{lem:placement}
+The cores of the boxes of $X_{r+1}$ are the following, modulo $8\Z^3$ and up to permutation of the axes: in $W_0$, segments $[a,a+2]\times\{b\}\times\{c\}$ with $a\in\{-2,0\}$ and $b,c\in\{-2,0,2\}$ for the front, and their translates by $(1,1,1)$ for the copy; in $W_1$, unit squares $[p,p+1]\times[q,q+1]\times\{z\}$ with $p,q\in\{-2,0,2\}$ and $z\in\{4,5\}$; in $W_2$, unit segments $[p,p+1]\times\{y\}\times\{z\}$ with $p\in\{-2,0,2\}$ and $y,z\in\{4,5\}$. Any two of them are at sup-distance at least $1$, so the boxes of $X_{r+1}$ are pairwise disjoint, and each box receives the germ of Table~\ref{tab:list}.
+\end{lemma}
+
+\begin{proof}
+An inherited core of the front is anchored at a point $8\tau$, where $\tau$ is a lattice point of the core of its parent box at level $r$ (an end of the spine of the parent), and lies within sup-distance $2$ of $8\tau$; the core of its copy lies within $3$. The two child cores of one application of Figure~21 have different anchors, and the gadgets of Figures~22 and~23 leave one child. Distinct parents have disjoint cores, hence different anchors, which differ by at least $8$ in some coordinate after dilation; two inherited boxes with different anchors are then at distance at least $8-2(2+\pad)-1>0$. A front core and its own copy are parallel and differ by one in each thin coordinate, more than twice the padding. Test \texttt{cores} verifies that the $90$ fresh residue cores ($54$ in $W_1$, $36$ in $W_2$) are pairwise at distance at least $1$ modulo $8$, including across the periodic boundary, and that each of the $108$ inherited placements is at distance at least $1$ from each fresh core. The germs: inherited boxes by Lemmas~\ref{lem:successors} and~\ref{lem:W0}; fresh boxes by Lemmas~\ref{lem:W1}, \ref{lem:W2} and~\ref{lem:successors}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+Assume (I1)--(I3) for $X_r$. By Lemma~\ref{lem:separated} the corrections inside different scaled boxes act on disjoint sets of cells, and by (I3) and Lemmas~\ref{lem:relative} and~\ref{lem:decorated} each box has an applicable gadget, with its optional disk retained; outside the boxes the refinement is ordinary scaling and subdivision. At an old vertex the subdivision subdivides each incident sector and keeps the identifications of its endpoints, which commutes with any gluing of sectors along matching endpoints, so the refinement is defined however complicated the old vertex is. Lemmas~\ref{lem:extrusion}--\ref{lem:W2} show that every configuration met by the doubling is in Table~\ref{tab:list}, so the doubling is defined. Lemma~\ref{lem:placement} gives (I1) and (I3) for $X_{r+1}$. For (I2): in $W_0$ by Lemma~\ref{lem:W0}(a) and by the simplicity of the scaled structure and of the gadget outputs off their child boxes (test \texttt{parity}); in $W_1$ and $W_2$ outside the fresh boxes the cylinder consists of straight strips whose attaching edges have two sheet faces and one band face, and of the sheets with ordinary edges; $W_3$ is empty. Old vertices of $X'_r$ sit at multiples of $8$, inside $W_0$, so they never create new rib vertices. The bounds: outside boxes a unit square carries at most one face of each copy and a unit segment at most two edges, the gadget charts are finite, each box has one of finitely many contents, and a fixed unit neighbourhood meets boundedly many integral cores.
+\end{proof}
+
+\begin{remark}
+The only interactions between neighbouring charts used in one step are equality along a corridor square (Lemma~\ref{lem:W1}), equality on the collar outside a clipping cuboid (Lemma~\ref{lem:relative}) and the transverse disk (Lemma~\ref{lem:W0}). The induction has no bounded-depth assumption on the history of a box; in particular a box may have arbitrarily many ancestors, and a sheet carrying a retained disk is refined like any other sheet.
+\end{remark}

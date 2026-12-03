@@ -1,0 +1,76 @@
+\pdfoutput=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype,array,booktabs,enumitem,xcolor}
+\usepackage{tikz}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pad}{\tfrac27}
+\newcommand{\Rep}{\mathrm{Rep}}
+\newcommand{\Ev}{\mathrm{Ev}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Enc}{\mathrm{Enc}}
+\newcommand{\Dec}{\mathrm{Dec}}
+\newcommand{\Xc}{X^{\mathrm c}}
+\numberwithin{equation}{section}
+\setlist{nosep,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.15em}\@dottedtocline{1}{0pt}{2.4em}{\bfseries #1}{\bfseries #2}}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\hypersetup{pdftitle={Thermal stability of the explicit scale-eight quantum memory in three dimensions},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\title{\vspace{-1cm}\LARGE Thermal stability of the explicit scale-eight quantum memory in three dimensions\\[0.3em]\small The deterministic layout of Balasubramanian, Davydova and Lin, completed by two local rules and the details its drawings leave out, keeps its encoded qubit for a time exponential in $L^{1/6}$ at every sufficiently low temperature; the proof reduces all local charts at all depths to a finite list}
+\author{Seth Douglas \and Nidhal Mghirbi}
+\date{\small Version 1.0.0, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract-text}
+\end{abstract}
+\begin{center}
+\resizebox{\textwidth}{!}{\small The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work; the authors take responsibility for every claim (see ``How this work was done'').}
+\end{center}
+{\small\tableofcontents}
+\bigskip
+\input{introduction}
+\input{construction}
+\input{completion}
+\input{reduction}
+\input{decoder}
+\input{lifetime}
+\input{discussion}
+\appendix
+\input{programs}
+\clearpage
+\input{references}
+\end{document}

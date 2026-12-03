@@ -1,0 +1,89 @@
+Python 3.13.12 on Windows
+source archive SHA-256 6142872fd5b9025df813dcc740effea1b547e8496333a4ba9810dba35bb6419d; t-charts.json SHA-256 428ccbcee0068c93a7a37bb4417d609f55e74daa477cae7aa73733c21a7be7b2
+PASS frames: every corner of the 4 caption child boxes (Fig 21 lower/upper, Figs 22/23 new box) is a vertex of the drawn dashed box
+PASS residues and simplicity: planes in {-2,0,2} mod 8, no doubly occupied squares, all rectangle corners and both repairs in {-2,0,2} mod 8, no free edges or bent four-face coincidences off the child boxes (outputs of Figs 21-25, repairs in 22 and 23); exceptional edges fix two coordinates in {-2,0,2} mod 8; edge census {'21': {'crease': 76, 'flatcross': 32, 'ordinary': 2290, 'seam3': 106}, '22': {'crease': 66, 'flatcross': 22, 'ordinary': 1802, 'seam3': 72}, '23': {'crease': 76, 'flatcross': 22, 'ordinary': 1912, 'seam3': 72}, '24': {'crease': 16, 'ordinary': 1206, 'seam3': 76}, '25': {'crease': 32, 'flatcross': 88, 'ordinary': 3040, 'seam3': 96}}
+    Fig 21 disks (signed shift in the figure frame -> hue of the disk):
+       ('lower', (-1, -1, -1)) ['dark']
+       ('lower', (-1, -1, 1)) ['dark']
+       ('lower', (1, -1, -1)) ['orange']
+       ('lower', (1, -1, 1)) ['orange']
+       ('lower', (1, 1, -1)) ['orange']
+       ('lower', (1, 1, 1)) ['orange']
+       ('upper', (-1, -1, -1)) ['brown']
+       ('upper', (-1, 1, -1)) ['brown']
+       ('upper', (-1, 1, 1)) ['magenta']
+       ('upper', (1, 1, 1)) ['magenta']
+PASS level-3 disk: lower child core (256, 158, 0) -> (256, 158, 2) (frame v=y-160); disk from the ['orange'] layer at (256, 158, 1) ; in the frame v=160-y the core is (256, 162, 0) and the disk is again complete ['orange']
+PASS decorated outputs: 14 (2 recursive outputs x 7 page masks): no native square at x=8, product across x=8, only flat crossings with the disk, disk off the child box, disk window |y|,|z|<16/7 inside the passive band (-2.5,2.5)
+PASS decorated successors: under all 8 signed copy shifts the child box of each decorated output meets the other layer only in a complete midplane disk or not at all; the old disk never enters
+PASS successor germs (positive-area squares): 21->22, 21->23, 22->22, 23->23
+PASS residue cores: 90 fresh cores (54 W1 + 36 W2) pairwise >= 1 apart mod 8, 108 W0 core placements >= 1 from every fresh core, front/copy W0 pair >= 1 apart, dilation gap 8-32/7 = 24/7 > 3
+PASS separation: b = 8(2+4/7)+2 = 158/7 < 49/2; D_j = 8^(j-1)(7-2b/7)+2b/7 with 7-2b/7 = 27/49 > 0, increasing for 40 levels
+PASS colouring: 5^3 = 125 colours separate every pair of boxes at l1 index distance 1..2
+PASS local algebra (G3): strong trace onto L and weak jump image L with kernel the uncut words, d=1..3, both codes; circular links n=2,3,4 give the repetition line and the even subspace
+PASS W1 corridors: each padded core window meets exactly the four lines x=p,p+1, y=q,q+1 (9 placements)
+PASS fresh doubling (Figs 26, 28, 29, 30 as drawn): front star = copy star, and outside the core pixel the bands are exactly the corridor pixels of the rays (validated painted core illustrations in 29/30: 1, 1)
+PASS fresh inputs: the outputs of Figs 26, 27, 28 equal the inputs of Figs 21, 24, 25 square by square
+PASS crosses: Fig 24 band = extrusion of the split tree (272 unit squares) between the sheets z=0 and z=8; Fig 25 bands = straight strip [0,8]x{0}x[-8,16] and the extrusion of the detour path (416 unit squares)
+PASS corner: fresh cores keep distance >= 3 from multiples of 8 in an active coordinate; child cores of Figs 21-23 lie within 2 of 8*tau for a lattice point tau of the parent core; cores never approach the seed corner
+charts.py: ALL TESTS PASS
+PASS A frame independence (Fig 21): every one of the 8 signed frames of the copy shift puts a complete midplane disk of the other layer into a child box:
+      t=(-1, -1, -1): lower front box ('dark',); lower copy box ('orange',); upper front box ('brown',); upper copy box ('magenta',)
+      t=(-1, -1, 1): lower front box ('dark',); lower copy box ('orange',)
+      t=(-1, 1, -1): lower copy box ('orange',); upper front box ('brown',)
+      t=(-1, 1, 1): lower copy box ('orange',); upper front box ('magenta',)
+      t=(1, -1, -1): lower front box ('orange',); upper copy box ('magenta',)
+      t=(1, -1, 1): lower front box ('orange',); upper copy box ('brown',)
+      t=(1, 1, -1): lower front box ('orange',); lower copy box ('dark',)
+      t=(1, 1, 1): lower front box ('orange',); lower copy box ('dark',); upper front box ('magenta',); upper copy box ('brown',)
+PASS B page uniformity: 20 disks (children of Fig 21 and of the decorated outputs of Figs 22/23, all signed shifts); each source block is one hue with four ordinary internal edges, so every page mask keeps the whole disk or none
+PASS C disk depth: old disk planes x=[8, 64, 512] (three generations) miss every successor child box by >= 2
+disks.py: ALL TESTS PASS
+     ('brown', 2, (-1, -1, 1), (1, 1, 1))
+     ('magenta', 0, (0, -1, 0), (0, 1, 1))
+     ('magenta', 1, (-1, 0, 0), (1, 0, 1))
+     ('orange', 2, (-1, -1, 0), (1, 1, 0))
+PASS Fig 27: front plane z=0, copy plane z=1; 4 band unit squares in two perpendicular weld planes, each spanning the gap; four straight arms of lengths [1, 1, 1, 1] meeting at one transverse unit edge
+glued_cross.py: ALL TESTS PASS
+PASS T1 atlas against figures: the positive-area unit squares of every material agree with the lifted figures (outputs of 22, 23 with cap and cuboid exchange): 21 input (22 squares); 21 output (1508 squares); 22 input (17 squares); 22 output (1172 squares); 23 input (18 squares); 23 output (1244 squares)
+PASS T2 disks: all 66 named regions of the six charts are disks
+PASS T3 relative equivalence inside the clipping cuboids: every component of every region is a disk in the dilated input and in the output, with the same boundary word and the same trace on the cuboid; Fig 21: 15 regions, 15 disk components; Fig 22: 9 regions, 9 disk components; Fig 23: 9 regions, 9 disk components
+PASS T4 exterior: outside the clipping cuboid the output equals the input dilated by eight, region by region and seam by seam; Fig 21: 1152 squares, 60 seam segments; Fig 22: 924 squares, 36 seam segments; Fig 23: 984 squares, 36 seam segments
+PASS T5 successors: 28 incidence comparisons (4 transitions x 7 page sets); full germs have 21->22 44, 21->23 46, 22->22 44, 23->23 46 cells
+tcharts.py: ALL TESTS PASS
+ALL TESTS PASS
+fault 1 REJECTED [level3_disk] remove the front backing sheet x=0 from the output of Fig 21 (no disk) -- level-3 disk: no complete transverse disk in the lower child box for the shift (1,+-1,1)
+fault 2 REJECTED [decorated] native square in the disk plane x=8 (Fig 22) -- fig 22 mask B: native square in the plane x=8
+fault 3 REJECTED [decorated] salmon band of Fig 23 ends at x=8 (product broken) -- fig 23 mask A: not a product across x=8
+fault 4 REJECTED [level3_disk] lower child core of Fig 21 at an odd thin coordinate -- Fig21-lower t=(1, 1, 1): translated square (1, -1, 1, -1) enters the box off the midplane
+fault 5 REJECTED [level3_disk] copy shift (1,1,0) -- Fig21-lower t=(1, 1, 0): translated square (2, 0, 1, -3) enters the box off the midplane
+fault 6 REJECTED [cores] fresh core at residue 3 -- W0 core ('W0c', (-1, 1, 3), (1, 1, 3)) vs fresh ('bad', (0, 0, 3), (1, 1, 3))
+fault 7 REJECTED [separation] displacement b = 25 -- D_j not increasing at j=2 (D=6)
+fault 8 REJECTED [colouring] 2^3 colouring -- colour collision for box offset (-2, 0, 0)
+fault 9 REJECTED [g3] three-page repetition seam given the parity vertical code -- strong trace image d=3 rep
+fault 10 REJECTED [parity] cap K omitted (zero-area placeholder at legal residues) -- fig 22: edge (0, (0, -2, -2)) is free
+fault 11 REJECTED [parity] cuboid exchange undone (bent crossing) -- fig 22: edge (2, (16, 0, 0)) is bent4
+fault 12 REJECTED [level3_disk] upper child core of Fig 21 shifted along its axis -- Fig21-upper t=(1, 1, 1): translated square (2, 7, 7, 1) enters the box off the midplane
+fault 13 REJECTED [successors] input of Fig 22 without its salmon band -- successor 21->22: touching germs differ
+fault 14 REJECTED [decorated_successor] native sheet in the odd plane x=1 through the child core (Fig 22) -- Fig22 child t=(1, 1, 1): translated square (0, 2, -2, 0) enters the box off the midplane
+fault 15 REJECTED [fresh_doubling] band of Fig 26 missing the -z corridor -- fig 26: corridor bands [(0, 1), (1, 0)], rule predicts [(0, -1), (0, 1), (1, 0)]
+fault 16 REJECTED [crosses] one side x=10 of the detour of Fig 25 removed -- Fig 25: bands are not the straight strip and the detoured extrusion
+fault 17 REJECTED [fresh_inputs] one of the two crossing bands of Fig 28 removed -- Fig 28 output differs from the input of Fig 25 at [(1, 0, 0, -1), (1, 0, 0, 0), (1, 0, 0, 1)]
+charts.py: 17/17 planted faults rejected by their target test; 17/17 by the full set of tests
+fault 18 REJECTED second hue on a disk source square (Fig 21) -- Fig21-lower t=(1, 1, 1): disk source block has hues ['brown', 'orange']
+fault 19 REJECTED seam through the centre of a disk source block (Fig 21) -- Fig21-lower: translated square (1, -2, 1, 0) enters the box off the midplane
+fault 20 REJECTED no sheet normal to either long axis in Fig 21 (frame independence must fail) -- Fig21: frame shift (1, 1, 1) gives no disk in any child box
+fault 21 REJECTED decorated child core moved to touch the old disk plane -- fig 22: old disk plane x=8 meets the child box
+fault 22 REJECTED cap K omitted with a zero-area placeholder at legal residues (free-edge test) -- fig 22: edge (0, (0, -2, -2)) is free
+disks.py: 5/5 planted faults rejected
+fault 23 REJECTED one band square of Fig 27 removed -- bands not in two perpendicular weld planes: {(0, 0)}
+glued_cross.py: 1/1 planted faults rejected
+fault 24 REJECTED [T1] one bright face of the output of Fig 22 relabelled dark -- T1 Fig 22 output: positive-area squares differ from the figure at [(0, 16, -2, 0)]
+fault 25 REJECTED [T1] the four cap faces removed from the output of Fig 22 -- T1 Fig 22 output: positive-area squares differ from the figure at [(2, -2, 0, -2), (2, -2, 0, -1), (2, -2, 1, -2), (2, -2, 1, -1)]
+fault 26 REJECTED [T2] two coincident vertices on the child core of Fig 22 identified -- face 228 repeats a vertex
+fault 27 REJECTED [T3] one attaching edge inside C of the output of Fig 23 given the inherited role -- T3 Fig 23 region ('band', 0, 'bright', 0): boundary words or traces differ inside C
+fault 28 REJECTED [T4] one band face outside C of the output of Fig 21 given to another page -- T4 Fig 21: unit squares outside C differ at [(1, 0, 0, 10)]
+fault 29 REJECTED [T5] bright and dark exchanged in the input chart of Fig 23 -- T5 successor 21->23 with pages bright: germs not isomorphic
+tcharts.py: 6/6 planted faults rejected by their target test; 6/6 by the full set of tests
+PLANTED FAULTS: 29/29 rejected by their target test (charts 17/17, disks 5/5, glued_cross 1/1, tcharts 6/6); charts and tcharts faults also rejected by the full set of tests: 17/17, 6/6
+elapsed 7.6 s, exit status 0

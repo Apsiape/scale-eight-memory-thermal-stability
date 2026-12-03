@@ -1,0 +1,101 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.} A self-correcting quantum memory is a many-body system with a local Hamiltonian that, left in contact with a thermal bath at a fixed positive temperature and without any active error correction, keeps an encoded qubit for a time that grows without bound with the system size \cite{review}. The four-dimensional toric code is one \cite{dklp,ahhh}. In two dimensions local stabilizer codes cannot be \cite{bravyiterhal}, and in three dimensions the best-known candidates long fell short: Haah's cubic code has a logarithmic energy barrier and a rigorous lifetime lower bound for sizes up to a temperature-dependent scale, with numerical evidence for an optimal finite size \cite{haah,bravyihaah}, and Michnicki's welded code has a power-law barrier \cite{michnicki}. Balasubramanian, Davydova and Lin \cite{bdl} then constructed a family of local CSS stabilizer codes in three dimensions, obtained from a small seed by alternating two hierarchical operations, and proved that its encoded qubit survives for a time at least $\exp(\Theta(n^\eta))$ at every sufficiently low temperature. Their proof uses a random embedding whose dilation per step is about $5.4\times10^{24}$ \cite[Section~3.4]{bdl}. In their Section~6 they describe a deterministic layout with dilation eight per step and face density $30$, specified by local gadgets drawn in their figures, and write: ``We leave the complete proof of the exponential memory lifetime for this version of the construction to future work'' \cite[Section~1.2.4]{bdl}. Hayden, who proves thermal and zero-temperature perturbative stability for a three-layer variant at the same large dilation, writes that ``rigorously establishing both thermal and perturbative stability for that deterministic family is a natural first target'' \cite[Section~8.3]{hayden}.
+
+This paper asks: \emph{is the explicit scale-eight layout a well-defined three-dimensional code at every depth, and does it store its qubit at low temperature?}
+
+\paragraph{The answer.} It is, once the cap that the drawings of one gadget omit is restored, the abstract incidences that the drawings leave open are specified and two local rules are added; and it does. On the even levels of the completed layout the thermally encoded seed qubit survives for a time $\exp(cL^{1/6})$, where $L$ is the linear size, at every sufficiently low fixed temperature, for every Gibbs-preserving Lindblad bath with $\|\cL\|_{1\to1}\le\mathrm{poly}(n)$ whose jumps are sums of single-qubit Pauli operators multiplied by functions of the syndrome observables; for the all-moves single-qubit $X,Z$ Metropolis bath, $\log\tau_\eps=\Theta(L^{1/6})$ for every fixed $0<\eps<\tfrac12$ (Theorem~\ref{thm:A}). The two rules repair two places where the printed layout does not determine a code (Figure~\ref{fig:rules}). In both recursive gadgets two named pages turn a right angle on one common segment, which contradicts the claim in the embedding induction that every structure outside the boxes is simple \cite[Claim~6.11]{bdl}; rerouting one page over four faces of a small cuboid inside its box removes the coincidence (Proposition~\ref{prop:corner}). And at the third doubling a complete flat disk of the translated copy passes through the middle of an inherited recursive box; the printed rule that a gadget ``modifies the portion of the embedded complex inside the corresponding box'' \cite[Section~6.2.3]{bdl} would cut a hole in that copy, and keeping the disk as part of its own sheet and subdividing it ordinarily closes the construction (Proposition~\ref{prop:disk}). For the completed layout we prove, at every depth, the five decoder hypotheses on which the lifetime argument rests: the two welded sheets match, each defect yields at most one token under coarse-graining, the trace conditions hold at every rib vertex, the two seed readings have separated representatives with one common corner, and every local chart belongs to a finite list (Theorem~\ref{thm:B}). The last statement is the core of the paper. Each local configuration at each depth is shown to be one of finitely many chart types, together with at most one transverse disk, and that finite list is then verified exhaustively by a program in exact arithmetic that we publish with the paper (Appendix~\ref{app:programs}).
+
+\paragraph{What it means, and its limits.} The deterministic layout that Balasubramanian, Davydova and Lin designed for realistic parameters, dilation eight instead of about $10^{25}$, is a three-dimensional self-correcting memory at low temperature once completed as in Definition~\ref{def:completed}. Its construction and its decoder strategy are theirs; this paper supplies the two repairs, the reduction of all charts to a finite list, the proofs of the decoder hypotheses at every depth, and the resulting thermal lifetime. It settles the thermal half of the target named by Hayden; perturbative stability of the scale-eight family remains open. The limits are these. (i) The temperature threshold $\beta_0$ exists but is not computed. (ii) The theorem is stated on even levels, as is the theorem of \cite{bdl}, since the contraction by one half holds over a pair of steps. (iii) The theorem concerns the completed layout, that is, the published layout with the cap of one recursive gadget that the drawings omit, the cuboid reroute, the intrinsic incidences that the drawings leave open, and the disk-retention rule (Definition~\ref{def:completed}). (iv) The layout is site dependent, not translation invariant. (v) The encoding is the thermal encoding of \cite{bdl,clbt}; preparation from a product state is not addressed.
+
+\paragraph{The obvious objection.} Balasubramanian, Davydova and Lin expect that the proof for the explicit layout ``should not deviate much from the proof for the random construction'' \cite[Section~1.2.4]{bdl}. In one sense this is right: the strategy of the lifetime argument, a hierarchy of coarse-graining maps that halve the syndrome over two steps, counted by a Peierls argument and fed into the dynamical bound of Chesi, Loss, Bravyi and Terhal \cite{clbt}, is theirs. Two things are nevertheless needed before that strategy proves anything here. The Hamiltonian must exist: as printed, the layout does not determine the fifth doubling (Proposition~\ref{prop:corner}), and with the printed box rule it does not determine the fourth refinement (Proposition~\ref{prop:disk}). And the local inputs of the argument must hold at every chart at every depth, which in a deterministic recursive layout is a statement about infinitely many charts; Lemma~6.9 of \cite{bdl} establishes the embedding by inspecting the gadgets, and the inspection misses both configurations above. The reduction to a finite list is what makes the argument a proof. The decoder also needs one new ingredient: a single defect at a split four-page seam can produce two charges in adjacent bands, so a one-step bound fails, and the two charges must be carried as one token through the next weld (Lemma~\ref{lem:tokens}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.82]
+\definecolor{darkp}{rgb}{0.706,0.278,0.396}
+\definecolor{brightp}{rgb}{1,0,0.831}
+\begin{scope}
+ \fill[orange!12] (-0.7,-0.7) rectangle (4.7,0.7);
+ \draw[dashed,thick,violet] (-0.7,-0.7) rectangle (4.7,0.7);
+ \draw[line width=2.2pt] (0,0) -- (4,0);
+ \draw[very thick,blue!70!black] (2,-2.0) -- (2,2.0);
+ \fill (2,0) circle (2.2pt);
+ \node[below] at (0.3,-0.75) {\scriptsize padded box};
+ \node[above] at (0.9,0.05) {\scriptsize core};
+ \node[right,align=left] at (2.05,1.6) {\scriptsize sheet of the\\[-2pt]\scriptsize translated copy};
+ \node[align=center] at (2,-2.7) {\small (a) retained disk};
+\end{scope}
+\begin{scope}[shift={(7.6,0)}]
+ \draw[line width=1.8pt,darkp] (-1.8,0) -- (0,0) -- (0,1.8);
+ \draw[line width=1.8pt,brightp] (0,-1.8) -- (0,0) -- (1.8,0);
+ \fill (0,0) circle (2pt);
+ \node[above left] at (-0.9,0) {\scriptsize dark};
+ \node[right] at (0.6,-1.2) {\scriptsize bright};
+ \node[align=center] at (0,-2.7) {\small (b) printed corner};
+\end{scope}
+\begin{scope}[shift={(12.4,0)}]
+ \draw[line width=1.8pt,brightp] (0,-1.8) -- (0,0) -- (1.8,0);
+ \draw[line width=1.8pt,darkp] (-1.8,0) -- (-0.8,0) -- (-0.8,0.8) -- (0,0.8) -- (0,1.8);
+ \draw[gray,thin,dashed] (-0.8,0) rectangle (0,0.8);
+ \fill (0,0) circle (2pt);
+ \node[align=center] at (0,-2.7) {\small (c) rerouted page};
+\end{scope}
+\end{tikzpicture}
+\caption{The two local rules. (a) At the third doubling, in the frame of an inherited recursive box (Section~\ref{sec:disk}), the translated copy of the refined complex contains a flat sheet through the midplane of the box: inside the open box it is the complete disk $\{1\}\times(-2-\pad,-2+\pad)\times(-\pad,\pad)$, pierced at one point by the native double edge. The completed layout keeps the disk and subdivides it ordinarily. (b) A section of the output of Figure~22 or~23 of \cite{bdl} at height $0<z<2$ near the point $(16,0)$: the dark page and the bright page each turn a right angle on the same segment $\{16\}\times\{0\}\times[0,2]$, which is not a simple structure. (c) The same section after the dark page is exchanged on the boundary of the cuboid $[14,16]\times[0,2]\times[-2,2]$: the bright page keeps its crease and the dark page no longer meets it.}\label{fig:rules}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.39\textwidth}@{}}
+\toprule
+Three-dimensional family & Dilation per step & Thermal stability \\
+\midrule
+cubic code \cite{haah} & none & rigorous lifetime lower bound below a temperature-dependent size; numerical evidence for an optimal finite size \cite{bravyihaah} \\
+random embedding of \cite[Sections~3--5]{bdl} & $\approx5.4\times10^{24}$ & at least $\exp(\Theta(n^\eta))$ \cite[Section~5]{bdl} \\
+three-layer variant of \cite{hayden} & $5.4\times10^{24}$ & proved, with zero-temperature perturbative stability \cite[Theorem~7.5]{hayden} \\
+explicit layout of \cite[Section~6]{bdl}, as printed & $8$ & not defined at every depth (Propositions~\ref{prop:corner}, \ref{prop:disk}) \\
+explicit layout, completed (Definition~\ref{def:completed}) & $8$ & $\exp(\Omega(L^{1/6}))$, even levels (Theorem~\ref{thm:A}); perturbative stability open \\
+\bottomrule
+\end{tabular}
+\caption{Three-dimensional local stabilizer families and what is proved about their thermal stability.}\label{tab:landscape}
+\end{table}
+
+\paragraph{Reading guide.} Section~\ref{sec:construction} recalls the construction of \cite[Section~6]{bdl} and fixes notation; a reader who knows it can skim it. Section~\ref{sec:completion} states the two rules and the defects they repair, and defines the completed layout. Section~\ref{sec:reduction} is the reduction of all charts at all depths to the finite list; it is the part of the proof that is new in kind, and its finite inputs are the program of Appendix~\ref{app:programs}. Section~\ref{sec:decoder} proves the decoder hypotheses from the list, and Section~\ref{sec:lifetime} proves the lifetime theorem from the hypotheses. A reader interested only in the physics can read the main results below, Section~\ref{sec:completion} and Section~\ref{sec:lifetime}, and treat Theorem~\ref{thm:B} as a black box.
+
+\subsection{Main results}
+
+The completed layout $X_i$, its levels $i\ge0$ and its sheaf code are defined in Sections~\ref{sec:construction} and~\ref{sec:completion}. The code at level $i$ is a CSS code whose qubits sit on the edges of a two-dimensional polygon complex embedded in $\R^3$ with bounded density and unit-length interactions; $X_0$ is a single square, which encodes one qubit, the \emph{seed qubit}. We write $n_i$ for the number of qubits and $L_i$ for the side of the smallest cube containing the embedded complex.
+
+\begin{mainthm}[thermal memory of the completed scale-eight layout]\label{thm:A}
+Let $H_{2k}$ be the stabilizer Hamiltonian of the completed layout at level $2k$, with energy one per violated parity check. Encode the seed qubit thermally and decode by a partial trace (Section~\ref{sec:encoding}), and let the state evolve under $e^{t(-i[H_{2k},\cdot\,]+\cL)}$, where the Gibbs state $\rho_\beta$ is stationary for $\cL$, $\|\cL\|_{1\to1}\le\mathrm{poly}(n_{2k})$, and every jump operator of $\cL$ and its adjoint are sums of single-qubit Pauli operators, each multiplied on either side by operators diagonal in the syndrome basis. Here an operator diagonal in the syndrome basis is a function of the syndrome observables: it is scalar on each joint syndrome eigenspace, including its logical degeneracy. There are $\beta_0<\infty$ and $c>0$, independent of $k$, such that for every $\beta\ge\beta_0$ and every $0<\eps<1$ the decoded state stays within trace distance $\eps$ of the initial one up to a time $\tau_\eps$ with
+\[
+\log\tau_\eps\ \ge\ c\,L_{2k}^{1/6}-O(\log L_{2k})-\log\tfrac1\eps,\qquad \log\tau_\eps=\Omega\big(n_{2k}^{1/18}\big).
+\]
+For the bath whose jumps are all single-qubit $X$ and $Z$ operators, each split into its Bohr components and applied at rate $\min(1,e^{-\beta\Delta E})$, one has $\log\tau_\eps=\Theta(L_{2k}^{1/6})$ for every fixed $0<\eps<\tfrac12$.
+\end{mainthm}
+
+The proof rests on the following statement about the layout.
+
+\begin{mainthm}[closure and decoder hypotheses]\label{thm:B}
+For the completed layout, at every level:
+\begin{enumerate}[label=(\alph*)]
+\item the refinement and doubling steps are well defined, the boxes are pairwise disjoint, and every local chart belongs to the finite list of Table~\ref{tab:list}, where an inherited recursive box contains its native germ and at most one transverse disk of the other copy (G5);
+\item the front and back cut sheets of every doubling are identified as marked polygon complexes compatibly with the bands (G1), and every face defect yields at most one token under inverse refinement (G2);
+\item at every rib vertex the strong trace map is injective onto the vertical code and the weak jump map has the vertical code as its image (G3);
+\item the two seed readings have representatives on opposite sides at distance at least $8^{j-1}\cdot\tfrac{27}{49}+\tfrac{316}{49}$ at every level $j\ge1$, they pair to one, and a difference of two error histories supported in a cube of diameter $d$ descends to a cube of diameter at most $d/8+C$ per level, on every background (G4);
+\item consequently, for $\cF$ the pairs of descents $2j\to2j-2$ are contracting maps, and for $\cF^\perp$ the initial strong descent $2k\to2k-1$ is contracting, followed by contracting pairs $2j-1\to2j-3$. Each contracting map $t$ is defined on every finite set of face defects, satisfies $t(\emptyset)=\emptyset$ and $|t(a)|\le|a|/2$, has each output determined by an input neighbourhood of bounded size, and sends the syndrome of an error to the syndrome of a coarse-grained error.
+\end{enumerate}
+\end{mainthm}
+
+The two configurations repaired by the completion are the following.
+
+\begin{proposition}[a bent coincidence in the printed recursive gadgets]\label{prop:corner}
+In the outputs of Figures~22 and~23 of \cite{bdl}, on each unit segment of $\{16\}\times\{0\}\times[0,2]$ four unit faces meet: the dark page on the sides $-x$ and $+y$ and the bright page on the sides $-y$ and $+x$. Each page turns a right angle there, so the segment is not a simple local structure, and it lies outside every box of the next level; this contradicts \cite[Claim~6.11]{bdl}. The configuration is produced at the fourth refinement from the seed and not earlier, and at the fifth doubling a weld plane crosses it, where no doubling gadget applies. Exchanging the dark page on the boundary of $[14,16]\times[0,2]\times[-2,2]$ removes it.
+\end{proposition}
+
+\begin{proposition}[the level-three disk]\label{prop:disk}
+Let a full application of Figure~21 of \cite{bdl} produce its two recursive child boxes. Whatever the orientation of the chart relative to the copy shift $(1,1,1)$, at the next doubling some child box of the front or of the translated copy meets a page of the other copy exactly in the complete disk through the midplane of the box, normal to its long axis. On the seed, a full application of Figure~21 occurs at the third refinement, and with the chart frame $(z,y-160,x-256)$ the disk lies in the plane $z=1$ around $(256,158,1)$. The printed box rule removes this disk from its sheet; keeping it and subdividing it ordinarily is consistent at every depth.
+\end{proposition}
+
+Propositions~\ref{prop:corner} and~\ref{prop:disk} are proved in Section~\ref{sec:completion}, Theorem~\ref{thm:B} in Sections~\ref{sec:reduction} and~\ref{sec:decoder}, and Theorem~\ref{thm:A} in Section~\ref{sec:lifetime}.

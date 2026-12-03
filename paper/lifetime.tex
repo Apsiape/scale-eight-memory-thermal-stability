@@ -1,0 +1,144 @@
+\section{The thermal lifetime}\label{sec:lifetime}
+
+This section proves Theorem~\ref{thm:A} from Theorem~\ref{thm:B}. The scheme is that of \cite[Sections~2.5 and~5]{bdl}: a decoder whose decision is stable under single-qubit errors outside a set of syndromes of small Gibbs weight gives dressed logical operators protected on a large subspace, and the dynamical bound of Chesi, Loss, Bravyi and Terhal \cite{clbt} turns the small weight into a long lifetime. The physical $Z$ sector has vertex syndromes; it is handled through the face syndromes of $\cF^\perp$ by a local change of representation.
+
+\subsection{The vertex sector}\label{sec:duality}
+
+For a vertex $v$ and an edge $e$ at $v$, let $j_{ve}:\F^{S_e}\to\F^{S_v}$ extend by zero, through the corners at $v$ of the faces of $e$. Since $L_v$ is the set of $a\in\F^{S_v}$ with $j_{ve}^{\mathsf T}a\in L_e$ for all $e\ni v$, its annihilator is $L_v^\perp=\sum_{e\ni v}j_{ve}L_e^\perp$. The vertex syndrome of a $Z$-type error $z=(z_e)\in\bigoplus_eL_e^*$ at $v$ is the functional $\sigma_v(a)=\sum_{e\ni v}z_e(j_{ve}^{\mathsf T}a)$ on $L_v$; write $D^0,D^1$ for the coboundaries of $\cF^\perp$.
+
+\begin{lemma}[change of representation]\label{lem:duality}
+There are linear maps $\mathcal P$, from $Z$-type errors to cochains of $\cF^\perp$, and $\mathcal T$, from vertex syndromes to sets of faces, such that:
+\begin{enumerate}[label=(\alph*)]
+\item $D^1\mathcal Pz=\mathcal T\sigma(z)$; each face of $\mathcal T\sigma$ depends on at most $c_0$ syndrome bits and each syndrome bit affects at most $d_0$ faces, with $c_0,d_0$ independent of the level; $\mathcal P$ of a single qubit is supported on the edges at distance at most $1$ from it;
+\item $\mathcal P$ maps $Z$-type stabilizers $(\delta^1)^{\mathsf T}b$ to gauges $D^0w$. Consequently $\mu=\lambda^{\cF^\perp}_n\circ\mathcal P$ is a linear form on $Z$-type errors without vertex syndrome that vanishes on stabilizers, and there is a cocycle $x_*$ of $\cF$ with $\langle x_*,z\rangle=\mu(z)$ for all such $z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix linear lifts $z_e\mapsto r_e\in\F^{S_e}$ with $\langle r_e,y\rangle=z_e(y)$ for $y\in L_e$, and $\sigma_v\mapsto t_v\in\F^{S_v}$ with $\langle t_v,a\rangle=\sigma_v(a)$ for $a\in L_v$. Put $d_v=\sum_{e\ni v}j_{ve}r_e$. Then $\langle d_v+t_v,a\rangle=0$ on $L_v$, so $d_v+t_v\in L_v^\perp$; fix a linear right inverse of the sum map $\bigoplus_{e\ni v}L_e^\perp\to L_v^\perp$ and write $d_v+t_v=\sum_ej_{ve}y_{ve}$ with $y_{ve}\in L_e^\perp$. Define $(\mathcal Pz)_e=y_{ue}+y_{we}$ for $e=uw$, and $(\mathcal T\sigma)_f$ as the sum of the entries of the $t_v$ at the corners of $f$. On a face $f$, $(D^1\mathcal Pz)_f$ is the sum over the corners of $f$ of $\sum_ej_{ve}y_{ve}=d_v+t_v$ at that corner; the $d_v$ contribute every $r_e$, $e\subset f$, once at each end of $e$, which cancels. This proves the identity in (a); the bounds follow from bounded polygon sizes, stars and stalk dimensions (Theorem~\ref{thm:closure}).
+
+(b) A stabilizer $z=(\delta^1)^{\mathsf T}b$ has $z_e(y)=\langle y,b|_{S_e}\rangle$, so $r_e=b|_{S_e}+k_e$ with $k_e\in L_e^\perp$, and $\sigma=0$, $t_v=0$. At each corner the two edges of the face at $v$ contribute $b_f$ twice, so $d_v=\sum_ej_{ve}k_e$ and $\sum_ej_{ve}(y_{ve}+k_e)=0$. If $\sum_ej_{ve}u_e=0$ with $u_e\in L_e^\perp$, the two edges of each corner carry equal values there; these values form $w_v\in\F^{S_v}$ with $j_{ve}^{\mathsf T}w_v=u_e\in L_e^\perp$, an element of the vertex stalk of $\cF^\perp$. Hence $y_{ve}+k_e=j_{ve}^{\mathsf T}w_v$, and $(\mathcal Pz)_e=j_{ue}^{\mathsf T}w_u+j_{we}^{\mathsf T}w_w=(D^0w)_e$. The reading $\lambda^{\cF^\perp}_n$ vanishes on gauges, so $\mu$ vanishes on stabilizers. The errors without vertex syndrome are the annihilator of the gauges $\delta^0a$, so a linear form on them is $z\mapsto\langle x,z\rangle$ for some $x\in C^1$, determined up to gauges; it vanishes on all $(\delta^1)^{\mathsf T}b$ exactly when $\langle\delta^1x,b\rangle=0$ for all $b$, that is when $x$ is a cocycle.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:corner}]
+For a cocycle $x$, $\langle z_*,x\rangle=\sum_{e\in S^B_n}x_e=\lambda^\cF_n(x)$ by Lemma~\ref{lem:sides}(a). For a gauge, $\langle z_*,\delta^0a\rangle=\lambda^\cF_n(\delta^0a)=0$, so $z_*$ has no vertex syndrome. To compute $\mu(z_*)$, take the lifts $r_e=1$ on the edges of $S^B_n$, where $L_e=\F^{S_e}$ has one coordinate, and $r_e=0$ elsewhere; then $\sigma=0$, $t_v=0$, and $d_v=0$ unless $v$ is a vertex of $S^B_n$, so $(\mathcal Pz_*)_e=0$ unless $e$ has an end on $S^B_n$. By Lemma~\ref{lem:sides}(c) the only edge of $S^{\mathit{Lf}}_n$ with an end on $S^B_n$ is the edge $e_l=\{0\}\times[0,1]\times\{0\}$, whose other end is not on $S^B_n$. At the origin the star consists of one unit square $f$, the blue edge $e_b=[0,1]\times\{0\}^2$ with $L_{e_b}^\perp=0$, and the red edge $e_l$ with $L_{e_l}=0$, $L_{e_l}^\perp=\F$; at the origin $o$ one has $d_o=\mathbf 1_f$, whose only decomposition is $y_{oe_l}=1$, and $y_{ve_l}=0$ at the other end $v$ of $e_l$. Hence $\mu(z_*)=\sum_{e\in S^{\mathit{Lf}}_n}(\mathcal Pz_*)_e=(\mathcal Pz_*)_{e_l}=1$, and $\langle x_*,z_*\rangle=\mu(z_*)=1$.
+\end{proof}
+
+\subsection{Gibbs syndromes and witnesses}\label{sec:gibbs}
+
+The Hamiltonian $H=\sum_c(1-S_c)/2$ commutes with all parity checks, and its eigenspaces are the joint syndrome spaces. A Pauli operator $X^xZ^z$ maps the code space isometrically onto the space of syndrome $(\delta x,\sigma(z))$, so the nonempty syndrome spaces have one common dimension and are indexed by $\mathcal S_X\times\mathcal S_Z$, where $\mathcal S_X=\operatorname{im}\delta^1$ and $\mathcal S_Z$ is the space of vertex syndromes. Under $\rho_\beta=e^{-\beta H}/\Tr e^{-\beta H}$ the syndrome $(s,\sigma)$ therefore has the law $\pi(s,\sigma)\propto e^{-\beta(|s|+|\sigma|)}$ on $\mathcal S_X\times\mathcal S_Z$, a product of two laws of the following form.
+
+\begin{lemma}[Gibbs support bound]\label{lem:gibbs}
+Let $\mathcal S\subseteq\F^N$ be a linear subspace and $\pi(s)\propto e^{-\beta|s|}$ on $\mathcal S$, $\beta>\log2$. For every set $A$ of coordinates, $\pi(A\subseteq s)\le q^{|A|}$ with $q=e^{-\beta}/(1-e^{-\beta})$. For the face syndromes $s$ of $\cF$, and for the sets $\mathcal T\sigma$ obtained from the vertex syndromes $\sigma$, $\pi(A\subseteq s)\le q^{|A|}$ and $\pi(A\subseteq\mathcal T\sigma)\le(c_0q^{1/d_0})^{|A|}$.
+\end{lemma}
+
+\begin{proof}
+Let $\xi\in\F^N$ have independent coordinates equal to $1$ with probability $p=e^{-\beta}/(1+e^{-\beta})$; its law conditioned on $\xi\in\mathcal S$ is $\pi$. With $\rho=1-2p$, $\mathbf 1[\xi\in\mathcal S]=|\mathcal S^\perp|^{-1}\sum_{u\in\mathcal S^\perp}(-1)^{u\cdot\xi}$ gives
+\[
+\Prob(\xi\in\mathcal S)=\frac1{|\mathcal S^\perp|}\sum_{u\in\mathcal S^\perp}\rho^{|u|},\qquad
+\Prob(A\subseteq\xi,\ \xi\in\mathcal S)=\frac{p^{|A|}}{|\mathcal S^\perp|}\sum_{u\in\mathcal S^\perp}(-1)^{|u\cap A|}\rho^{|u\setminus A|}.
+\]
+Since $\rho^{|u|}\ge\rho^{|A|}\rho^{|u\setminus A|}$, the second sum is at most $\rho^{-|A|}$ times the sum in $\Prob(\xi\in\mathcal S)$, so $\pi(A\subseteq s)\le(p/\rho)^{|A|}=q^{|A|}$. For $\mathcal T\sigma$: if $A\subseteq\mathcal T\sigma$, choose for each face of $A$ one of the at most $c_0$ syndrome bits it depends on that equals one; the chosen bits form a set of size at least $|A|/d_0$, contained in $\sigma$. A union bound over the at most $c_0^{|A|}$ choices gives the claim.
+\end{proof}
+
+For sets $A$ that are themselves syndromes, the bound $e^{-\beta|A|}$ is used in the proof of \cite[Theorem~5.13]{bdl}; for arbitrary $A$ the bound $e^{-\beta|A|}$ is proved in \cite[Section~III.A, Lemma~22]{yuan}. The weaker form above suffices here, and its proof is short.
+
+For each sheaf, the descent of Section~\ref{sec:contraction} from level $2k$ to a terminal level consists of $K$ contracting steps (Theorem~\ref{thm:contraction}): for $\cF$ the pairs of levels from $2k$ down to the even terminal level $m_0$, and for $\cF^\perp$ the strong step of level $2k$ and then pairs down to the odd terminal level $m_0+1$; in both cases $K=k-m_0/2$. The level $m_0$ is fixed below, independently of $k$. Write $t$ for the composite map on sets of faces and $t_i$ for its steps. Form the \emph{witness graph}: its vertices are the faces of all the levels of the chain; an output face $p$ is joined to every face of the finer level on which its value can depend (Lemma~\ref{lem:locality}), and two such inputs of one output are joined to each other. By bounded density its degree is at most some $\Delta$ independent of $k$.
+
+\begin{lemma}[witnesses]\label{lem:witness}
+Let the input set $a$ be random with $\Prob(A\subseteq a)\le\eta^{|A|}$ for every set $A$, where $(\Delta+1)^2\eta^{1/2}\le\tfrac12$. Then $\Prob(t(a)\ne\emptyset)\le2r_0\,2^{-2^K}$, where $r_0$ is the number of faces of the terminal level.
+\end{lemma}
+
+\begin{proof}
+Let $a=a_K,a_{K-1},\dots,a_0=t(a)$ be the history, and suppose $a_0\ne\emptyset$. The occupied faces of all levels span a subgraph of the witness graph; let $\Gamma$ be a connected component of it containing a terminal face, and $b_i=a_i\cap\Gamma$. We claim $b_{i-1}=t_i(b_i)$. Let $p$ be an output face; its occupied inputs are pairwise joined, so they lie all in $\Gamma$ or all outside it. If $p$ has an occupied input in $\Gamma$, then $t_i(b_i)$ and $t_i(a_i)$ agree at $p$, and if $p$ is occupied it is joined to these inputs and lies in $\Gamma$. Otherwise $b_i$ contains no input of $p$, so $t_i(b_i)$ is empty at $p$, since $t_i(\emptyset)=\emptyset$ and the value at $p$ depends only on its inputs; and $p\notin b_{i-1}$, because an occupied $p$ has an occupied input, which lies outside $\Gamma$, so that $p\notin\Gamma$. By Theorem~\ref{thm:contraction}, $|b_{i-1}|\le|b_i|/2$; with $b_0\ne\emptyset$ this gives $w=|b_K|\ge2^K$ and $m=|\Gamma|=\sum_i|b_i|\le2w$. A connected set of $m$ vertices containing a given vertex is determined by a walk around a spanning tree, $2(m-1)$ steps each choosing one of at most $\Delta$ neighbours or a return, so there are at most $r_0(\Delta+1)^{2m}$ such sets meeting the terminal level. Each requires its $w\ge m/2$ finest faces to be occupied. Hence
+\[
+\Prob(a_0\ne\emptyset)\le\sum_{m\ge2^K}r_0(\Delta+1)^{2m}\eta^{m/2}\le r_0\sum_{m\ge2^K}2^{-m}=2r_0\,2^{-2^K}.\qedhere
+\]
+\end{proof}
+
+\subsection{The decoder decisions and the encoding}\label{sec:encoding}
+
+For an $X$-type error $x$ at level $2k$ let $D(x)$ be its descent to level $m_0$, with the syndrome-dependent clearing moves, tokens and labels of Section~\ref{sec:contraction}; its syndrome is $t(\delta x)$. For every syndrome $s$ of level $m_0$ fix an error $e_0(s)$ with syndrome $s$ whose support lies in a cube of smallest side, with $e_0(\emptyset)=0$, and put
+\[
+r_X(x)=\lambda^\cF_{m_0}\big(D(x)+e_0(t(\delta x))\big).
+\]
+Define $r^\perp$ in the same way for cochains of $\cF^\perp$, with terminal level $m_0+1$. By Lemma~\ref{lem:locality}, if two errors at level $2k$ differ only in a cube of side at most $3$, their descents differ only in a cube of side at most $K_1=3+8C/7$ at every lower level. Choose $m_0$ even with $D_j>2K_1+2$ for all $j\ge m_0$, for both sheaves (Lemma~\ref{lem:separation}).
+
+\begin{lemma}[decisions]\label{lem:decisions}
+(a) For every cocycle $z$ of $\cF$, $r_X(x+z)=r_X(x)+\lambda^\cF_{2k}(z)$. (b) If $t(\delta x)=\emptyset$ and $e$ is supported in a cube of side at most $3$, then $r_X(x+e)=r_X(x)$. The same holds for $r^\perp$.
+\end{lemma}
+
+\begin{proof}
+(a) The errors $x$ and $x+z$ have the same syndrome, hence the same moves, tokens and labels at every level; each step is linear given these, so $D(x+z)=D(x)+D'(z)$, where $D'$ descends the cocycle $z$ with the labels of $x$ and without moves. By the remark after Lemma~\ref{lem:separation} the labels do not change the reading of a cocycle, so $\lambda_{m_0}(D'(z))=\lambda_{2k}(z)$; and $e_0$ is the same for both. (b) Here $D(x)$ is closed and $r_X(x)=\lambda_{m_0}(D(x))$. The difference $u=D(x+e)-D(x)$ lies in a cube of side $K_1$, and $D(x+e)+e_0(\delta u)=D(x)+u+e_0(\delta u)$. If $\delta u=\emptyset$, $u$ is a cocycle of diameter less than $D_{m_0}$ and has reading zero (Lemma~\ref{lem:separation}). Otherwise $e_0(\delta u)$ lies in a cube of side at most $K_1$, since $u$ is a candidate, and both $u$ and $e_0(\delta u)$ have an edge on a common face of $\delta u$; so $u+e_0(\delta u)$ is a cocycle in a cube of side $2K_1+1<D_{m_0}$, with reading zero.
+\end{proof}
+
+Let $Z_*=Z^{z_*}$ and $X_*=X^{x_*}$ be the anticommuting logical operators of Lemma~\ref{lem:corner} at level $n=2k$. For a face syndrome $s$ and a vertex syndrome $\sigma$ put
+\[
+b_X(s)=r_X(x)+\langle z_*,x\rangle,\qquad b_Z(\sigma)=r^\perp(\mathcal Pz)+\langle x_*,z\rangle,
+\]
+for any $x$ with $\delta x=s$ and any $z$ with $\sigma(z)=\sigma$. These do not depend on the choices: two choices of $x$ differ by a cocycle $w$, which changes both terms by $\lambda^\cF_{2k}(w)=\langle z_*,w\rangle$ (Lemmas~\ref{lem:decisions}(a) and~\ref{lem:corner}); two choices of $z$ differ by $w$ without vertex syndrome, $\mathcal Pw$ is a cocycle of $\cF^\perp$ by Lemma~\ref{lem:duality}(a), and both terms change by $\mu(w)$. The \emph{dressed} operators are
+\[
+\widetilde Z=(-1)^{b_X(\hat s)}Z_*,\qquad\widetilde X=(-1)^{b_Z(\hat\sigma)}X_*,
+\]
+where $\hat s,\hat\sigma$ are the syndrome observables. The signs are diagonal in the syndrome basis and commute with the logical operators, so $\widetilde Z,\widetilde X$ are Hermitian unitaries that anticommute and commute with $H$. Let $\Pi_X$ project onto the face syndromes $s$ with $t(s)=\emptyset$, $\Pi_Z$ onto the vertex syndromes $\sigma$ with $t^\perp(\mathcal T\sigma)=\emptyset$, and $\Pi=\Pi_X\Pi_Z$.
+
+\begin{lemma}[protection]\label{lem:protection}
+For every single-qubit Pauli operator $Q$ and all operators $F,G$ diagonal in the syndrome basis, $[FQG,\widetilde Z]\,\Pi=[FQG,\widetilde X]\,\Pi=0$.
+\end{lemma}
+
+\begin{proof}
+Let $Q=X^e$ for a qubit $e$ and let $\psi$ have syndrome $(s,\sigma)$ with $t(s)=\emptyset$; take $x$ with $\delta x=s$. Then $\widetilde ZQ\psi=(-1)^{b_X(s+\delta e)+\langle z_*,e\rangle}Q Z_*\psi$ and $Q\widetilde Z\psi=(-1)^{b_X(s)}QZ_*\psi$; the exponents differ by $r_X(x+e)+r_X(x)$, which is zero by Lemma~\ref{lem:decisions}(b). $X^e$ commutes with $X_*$ and does not change $\sigma$, so it commutes with $\widetilde X$. The case $Q=Z^e$ is the same with $\mathcal P(e)$, supported in a cube of side $3$ (Lemma~\ref{lem:duality}(a)), in place of $e$. For $Q=Y\propto X^eZ^e$, $[X^eZ^e,\widetilde Z]\Pi=X^e[Z^e,\widetilde Z]\Pi+[X^e,\widetilde Z]Z^e\Pi_X\Pi_Z=[X^e,\widetilde Z]\Pi_XZ^e\Pi_Z=0$, since $Z^e$ commutes with $\widetilde Z$ and with $\Pi_X$; likewise for $\widetilde X$. Finally $F,G$ commute with $\widetilde Z,\widetilde X$ and $\Pi$, so $[FQG,\widetilde Z]\Pi=F[Q,\widetilde Z]\Pi G=0$.
+\end{proof}
+
+\emph{The encoding.} Let $\mathcal K$ be the $+1$ eigenspace of $\widetilde Z$. Since $\widetilde X$ anticommutes with $\widetilde Z$, the map $\C^2\otimes\mathcal K\to\mathcal H$, $|0\rangle\otimes u\mapsto u$, $|1\rangle\otimes u\mapsto\widetilde Xu$, is unitary, and in these coordinates $\widetilde Z=Z\otimes I$, $\widetilde X=X\otimes I$ and $H=I\otimes H_{\mathcal K}$, because $H$ commutes with both. The \emph{thermal encoding} of a qubit state $\theta$ is $\Enc(\theta)=\theta\otimes e^{-\beta H_{\mathcal K}}/\Tr e^{-\beta H_{\mathcal K}}$ and the decoding is $\Dec=\Tr_{\mathcal K}$ \cite[Section~2.5]{bdl}; other logical qubits, if any, lie in $\mathcal K$. For a generator $\mathcal G=-i[H,\cdot\,]+\cL$ and $0<\eps<1$, $\tau_\eps$ is the supremum of the times $t$ such that $\tfrac12\|\Dec(e^{s\mathcal G}\Enc(\theta))-\theta\|_1\le\eps$ for all $s\le t$ and all $\theta$.
+
+\subsection{Proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+We use the following theorem.
+
+\begin{theorem}[\cite{clbt}, Theorem~1, in the form of \cite{bdl}, Theorem~2.6]\label{thm:clbt}
+Let $H$ be a stabilizer Hamiltonian and $\cL$ a Lindblad generator with $\cL(\rho_\beta)=0$. Let $\widetilde X,\widetilde Z$ be anticommuting Hermitian unitaries and $\Pi$ a projector, all commuting with $H$, with $\Pi$ commuting with $\widetilde X,\widetilde Z$ and $[E,\widetilde X]\Pi=[E,\widetilde Z]\Pi=[E^\dagger,\widetilde X]\Pi=[E^\dagger,\widetilde Z]\Pi=0$ for every jump operator $E$ of $\cL$. Then, with the thermal encoding above, for every qubit state $\theta$ and $t\ge0$,
+\[
+\big\|e^{t(-i[H,\cdot\,]+\cL)}\Enc(\theta)-\Enc(\theta)\big\|_1\le8t\,\|\cL\|_{1\to1}\Tr\big((1-\Pi)\rho_\beta\big).
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the lower bound]
+The projector $\Pi$ of Section~\ref{sec:encoding} is a function of the syndrome, and $\widetilde X,\widetilde Z$ preserve syndromes, so $\Pi$ commutes with $H$, $\widetilde X$ and $\widetilde Z$. By Lemma~\ref{lem:protection} and the hypothesis on the jumps, Theorem~\ref{thm:clbt} applies. Choose $\beta_0$ so that $\eta=\max(q,c_0q^{1/d_0})$, with $q$ of Lemma~\ref{lem:gibbs}, satisfies $(\Delta+1)^2\eta^{1/2}\le\tfrac12$ at $\beta=\beta_0$, for the larger of the two witness-graph degrees; $\beta_0$ does not depend on $k$. For $\beta\ge\beta_0$, Lemmas~\ref{lem:gibbs} and~\ref{lem:witness} give $\Tr((1-\Pi)\rho_\beta)\le\Prob(t(s)\ne\emptyset)+\Prob(t^\perp(\mathcal T\sigma)\ne\emptyset)\le4r_0\,2^{-2^K}$, with $K=k-m_0/2$ and $r_0$ the larger number of terminal faces. Since $\Dec$ contracts the trace norm,
+\[
+\tau_\eps\ \ge\ \frac{\eps\,2^{2^K}}{16\,r_0\,\|\cL\|_{1\to1}} .
+\]
+The complex $X_r$ lies in a cube of side $E_r\le8E_{r-1}+O(1)$, since a step dilates by eight and moves material by a bounded amount, and $E_r\ge D_r\ge8^{r-1}\cdot\tfrac{27}{49}$ by Lemma~\ref{lem:separation}; so $L_{2k}=\Theta(8^{2k})$ and $2^k=\Theta(L_{2k}^{1/6})$. By bounded density $n_{2k}=O(L_{2k}^3)$, so $\|\cL\|_{1\to1}\le\mathrm{poly}(n_{2k})$ contributes $O(\log L_{2k})$ to $\log\tau_\eps$, and $\log\tau_\eps\ge c\,L_{2k}^{1/6}-O(\log L_{2k})-\log\frac1\eps$, which is $\Omega(n_{2k}^{1/18})$.
+\end{proof}
+
+\subsection{A matching upper bound for the Metropolis bath}\label{sec:upper}
+
+Let $\cL$ have, for every qubit and each of $X$ and $Z$ on it, the Bohr components $Q\,\Pi^{(Q)}_\omega$ as jump operators with rates $\min(1,e^{-\beta\omega})$, where $\Pi^{(Q)}_\omega$ projects onto the syndromes at which $Q$ changes the energy by $\omega$. Then $\rho_\beta$ is stationary by detailed balance, the jumps are of the form of Theorem~\ref{thm:A}, and $\|\cL\|_{1\to1}$ is polynomial in $n$. Every rate is at least $r_{\min}=e^{-\beta d_*}$, with $d_*$ the largest number of parity checks flipped by a single-qubit Pauli operator.
+
+\begin{lemma}[a protected path]\label{lem:path}
+There are single-qubit $X$-type errors $e_1,\dots,e_\ell$ at level $2k$ such that $x_i=e_1+\dots+e_i$ satisfies $|\delta x_i|\le B$ for all $i$, $x_\ell$ is a cocycle with $\lambda^\cF_{2k}(x_\ell)=1$, $B=O(2^k)$ and $\ell=\exp(O(k))$.
+\end{lemma}
+
+\begin{proof}
+On the seed take the two horizontal edges: $B=1$, $\ell=2$, reading $1$. Each level is reached by a forward refinement $\mathrm R_r$ (Lemma~\ref{lem:invref}) and a forward doubling: at a weak doubling put the cochain on the layer $S^{(0)}$, with the word $(b,b,0)$ on each attaching edge and zero on the other layer and on the vertical edges; at a strong doubling put it on both layers, with $(b,b,b)$ on the attaching edges and zero on the vertical edges; then retile from $M_r$ to $X_r$. Every band face then has zero syndrome, so the forward doubling multiplies the number of marks by at most $1$ (weak) or $2$ (strong); it maps cocycles to cocycles; and it keeps the reading: at a weak doubling the side sum sees the old side in the front and zero copy and vertical values, while at a strong doubling the marked side is the front side and has the old values. The maps $\mathrm R_r$ and the retiles preserve these side sums. All these maps are linear and send a single qubit to at most $M$ qubits, for some constant $M$. Apply them to the path and join consecutive images by flipping the at most $M$ new qubits one at a time: each intermediate syndrome exceeds that of the preceding image by at most $Md_*$. So a level multiplies $B$ by at most $2$ and adds at most $4Md_*$, and multiplies $\ell$ by at most $M^3$. Over $2k$ levels, $k$ of which are strong for $\cF$, $B=O(2^k)$ and $\ell=\exp(O(k))$.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+For this bath, at every fixed $\beta$ and $0<\eps<\tfrac12$, $\log\tau_\eps=O(2^k)=O(L_{2k}^{1/6})$.
+\end{proposition}
+
+\begin{proof}
+Let $f_0=(-1)^{b_X(\hat s)}$, so that $\Enc(|0\rangle\langle0|)-\Enc(|1\rangle\langle1|)=2\widetilde Z\rho_\beta=2Z_*f_0\rho_\beta$. Write $y=(s,\sigma)$ for a joint syndrome, $\Pi_y$ for its projector, $\sigma_Q$ for the syndrome of $Q$ and $r_Q(y)=\min(1,e^{-\beta(|y+\sigma_Q|-|y|)})$, so that $\pi(y)r_Q(y)=\pi(y+\sigma_Q)r_Q(y+\sigma_Q)$. For a function $f$ of the syndrome, $Z_*f(\hat y)\rho_\beta$ commutes with $H$, so the Hamiltonian part vanishes on it. The Bohr components of $Q$ have orthogonal ranges and the operator is block diagonal in the syndrome, so the jumps of $Q$ contribute $Q\,Z_*f(\hat y)r_Q(\hat y)\rho_\beta\,Q-r_Q(\hat y)Z_*f(\hat y)\rho_\beta$. Here $QZ_*=\chi(Q)Z_*Q$ with $\chi(Q)=\pm1$, $Q\Pi_yQ=\Pi_{y+\sigma_Q}$ and $\rho_\beta=\sum_y\pi(y)\Pi_y/\Tr\Pi_y$, so $Q\,g(\hat y)\rho_\beta\,Q=(g\pi)(\hat y+\sigma_Q)\pi(\hat y)^{-1}\rho_\beta$; with $g=r_Qf$ and detailed balance this is $r_Q(\hat y)f(\hat y+\sigma_Q)\rho_\beta$. Hence $\cL(Z_*f\rho_\beta)=Z_*(\mathcal Af)\rho_\beta$ with
+\[
+(\mathcal Af)(y)=\sum_Qr_Q(y)\big[\chi(Q)f(y+\sigma_Q)-f(y)\big].
+\]
+This operator is self-adjoint and nonpositive for the inner product of $L^2(\pi)$, with Dirichlet form $\mathcal E(f)=\tfrac12\sum_{y,Q}\pi(y)r_Q(y)|f(y)-\chi(Q)f(y+\sigma_Q)|^2$. Let $e_1,\dots,e_\ell$ be the path of Lemma~\ref{lem:path} and $h_i=\delta x_i$; the product of the $\chi(X^{e_i})$ is $(-1)^{\langle z_*,x_\ell\rangle}=-1$ by Lemma~\ref{lem:corner}. With $\epsilon_i=\prod_{j\le i}\chi(X^{e_j})$, telescoping gives, for every $y$,
+\[
+2f(y)=\sum_{i=1}^{\ell}\epsilon_{i-1}\big[f(y+h_{i-1})-\chi(X^{e_i})f(y+h_i)\big].
+\]
+By Cauchy--Schwarz, $4f(y)^2\le\ell\sum_i|\cdots|^2$. Multiply by $\pi(y)$, sum over $y$, and substitute $y'=y+h_{i-1}$ in the $i$-th term: $\pi(y)\le e^{\beta B}\pi(y')$ since $|h_{i-1}|\le B$, and the $i$-th sum is at most $2e^{\beta B}\mathcal E(f)/r_{\min}$. Hence $4\|f\|_{2,\pi}^2\le2\ell^2e^{\beta B}\mathcal E(f)/r_{\min}$, that is $\langle f,-\mathcal Af\rangle_\pi\ge\gamma\|f\|_{2,\pi}^2$ for every $f$ with $\gamma=2r_{\min}e^{-\beta B}/\ell^2$, and therefore $\|e^{t\mathcal A}f\|_{2,\pi}\le e^{-\gamma t}\|f\|_{2,\pi}$. Since $Z_*$ is unitary and commutes with the syndrome projectors, $\|Z_*g\rho_\beta\|_1=\sum_y\pi(y)|g(y)|\le\|g\|_{2,\pi}$, so the two encoded states are within trace norm $2e^{-\gamma t}$ at time $t$, and so are their decodings. Their decodings start at trace distance $1$, so one of them has moved by more than $\eps$ once $e^{-\gamma t}<1-2\eps$. Thus $\tau_\eps\le\gamma^{-1}\log\frac1{1-2\eps}=\exp(O(2^k))$.
+\end{proof}
+
+The restriction $\eps<\tfrac12$ cannot be removed. Put $\widetilde Y=i\widetilde X\widetilde Z$ and write $\widetilde P=f_P(\hat y)P_*$ for $P=X,Y,Z$, with $P_*=X_*,\,iX_*Z_*,\,Z_*$ and $|f_P|=1$, so that $f_Z=f_0$. The computation above, with $\chi$ taken relative to $P_*$, shows that $\widetilde P\rho_\beta$ evolves into $P_*(e^{t\mathcal A_P}f_P)(\hat y)\rho_\beta$, where $\mathcal A_P$ is self-adjoint and nonpositive on $L^2(\pi)$. Since $\Enc(\theta)=\rho_\beta+\sum_P\theta_P\widetilde P\rho_\beta$, where $(\theta_X,\theta_Y,\theta_Z)$ is the Bloch vector of $\theta$, and $\Tr(\widetilde P\,P'_*g(\hat y)\rho_\beta)=0$ for $P'\ne P$, the decoded state at time $t$ has Bloch vector $(m_X\theta_X,m_Y\theta_Y,m_Z\theta_Z)$ with $m_P=\langle f_P,e^{t\mathcal A_P}f_P\rangle_\pi\in(0,1]$. A decoded state therefore never moves by $\tfrac12$ or more, and $\tau_\eps=\infty$ for $\eps\ge\tfrac12$.
+
+Proposition~\ref{prop:upper} and the lower bound give $\log\tau_\eps=\Theta(L_{2k}^{1/6})$ for this bath, which completes the proof of Theorem~\ref{thm:A}.
