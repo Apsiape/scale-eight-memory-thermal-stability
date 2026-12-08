@@ -5,7 +5,7 @@ qubit for a time exponential in L^(1/6) at every sufficiently low
 temperature; the proof reduces all local charts at all depths to a finite
 list
 Seth Douglas and Nidhal Mghirbi
-Version 1.0.0, December 2026
+Version 1.1.0, December 2026
 
 Build from this directory with an existing pdfLaTeX installation:
 python build.py
